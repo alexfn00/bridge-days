@@ -20,11 +20,24 @@ function joinNames(names: string[]): string {
   return `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}`;
 }
 
+/**
+ * Multi-day holidays are stored as one record per day (e.g. China's
+ * National Day Oct 1–7) sharing a `group` label; collapse them here so the
+ * card says "Built around National Day" instead of listing every day.
+ * Ungrouped holidays fall back to their own name.
+ */
+function involvedLabels(holidays: BridgePlan["holidaysInvolved"]): string[] {
+  const labels: string[] = [];
+  for (const holiday of holidays) {
+    const label = holiday.group ?? holiday.name;
+    if (!labels.includes(label)) labels.push(label);
+  }
+  return labels;
+}
+
 export function BridgeDayCard({ plan, rank, isBest = false }: BridgeDayCardProps) {
   const efficiency = `${plan.efficiency.toFixed(1)}x`;
-  const holidayNames = joinNames(
-    plan.holidaysInvolved.map((holiday) => holiday.name),
-  );
+  const holidayNames = joinNames(involvedLabels(plan.holidaysInvolved));
 
   return (
     <article

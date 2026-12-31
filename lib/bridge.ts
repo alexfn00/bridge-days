@@ -7,11 +7,17 @@ export interface Holiday {
   type: 'public' | 'regional' | 'observance'
   regions?: string[]
   note?: string
+  /** 集群展示标签：多日假期（如中国国庆 Oct 1–7）的逐日记录共用同一 group，
+   *  展示层据此归并为一个假期提及，避免逐日罗列重复名称 */
+  group?: string
 }
 
 /** 周末规则：一周中固定休息的星期，0=周日 … 6=周六 */
 export interface WeekendRule {
   weekendDays: number[]
+  /** 调休上班日（'YYYY-MM-DD'，中国调休）：本应休息的日子按工作日处理。
+   *  仅把周末降级为工作日，不覆盖假日；缺省为无 */
+  workingWeekends?: string[]
 }
 
 /** 桥假方案（算法输出） */
@@ -65,10 +71,13 @@ export function computeBridgePlans(
   const dates: string[] = new Array(days)
   const statuses: DayStatus[] = new Array(days)
   const jan1Weekday = new Date(Date.UTC(year, 0, 1)).getUTCDay()
+  const workingWeekendSet = new Set(weekendRule.workingWeekends ?? [])
   for (let i = 0; i < days; i++) {
     dates[i] = new Date(Date.UTC(year, 0, i + 1)).toISOString().slice(0, 10)
     const h = holidayAt[i]
-    const weekend = weekendRule.weekendDays.indexOf((jan1Weekday + i) % 7) !== -1
+    const weekend =
+      !workingWeekendSet.has(dates[i]) &&
+      weekendRule.weekendDays.indexOf((jan1Weekday + i) % 7) !== -1
     statuses[i] = h ? 'holiday' : weekend ? 'weekend' : 'workday'
   }
 

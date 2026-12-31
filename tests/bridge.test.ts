@@ -156,4 +156,31 @@ describe('computeBridgePlans', () => {
       )
     ).toEqual([])
   })
+
+  it('调休上班日：workingWeekends 将周末降级为工作日，方案天数不再虚高', () => {
+    // 构造数据，非真实假期：2027-01-15 为周五假日
+    const hs = [holiday('2027-01-15')]
+
+    // 对照组：普通周末规则下，请 1 天可连休 4 天（01-14~01-17）
+    const normal = computeBridgePlans(hs, WEEKEND, { topN: 100 })
+    expect(
+      normal.some((p) => p.leaveDays === 1 && p.totalDaysOff === 4)
+    ).toBe(true)
+
+    // 2027-01-17（周日）为调休上班日：该日降级为工作日，
+    // 请 1 天最多连休 3 天（01-14~01-16，或请 01-17 本身得 01-15~01-17）
+    const tiáoxiū: WeekendRule = { weekendDays: [0, 6], workingWeekends: ['2027-01-17'] }
+    const plans = computeBridgePlans(hs, tiáoxiū, { topN: 100 })
+    expect(
+      plans.some((p) => p.leaveDays === 1 && p.totalDaysOff === 4)
+    ).toBe(false)
+    const oneDay = plans.filter((p) => p.leaveDays === 1)
+    expect(oneDay.length).toBeGreaterThan(0)
+    for (const p of oneDay) expect(p.totalDaysOff).toBe(3)
+    // 连续休息区间不得"免费"包含调休上班日：
+    // 请 1 天的合法区间只有 01-14~01-16 与 01-15~01-17
+    expect(new Set(oneDay.map((p) => `${p.startDate}~${p.endDate}`))).toEqual(
+      new Set(['2027-01-14~2027-01-16', '2027-01-15~2027-01-17'])
+    )
+  })
 })

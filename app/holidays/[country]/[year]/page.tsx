@@ -8,6 +8,7 @@ import { computeBridgePlans } from "@/lib/bridge";
 import { COUNTRIES, getCountry } from "@/lib/countries";
 import {
   getHolidays,
+  getWorkingWeekends,
   SUPPORTED_COUNTRIES,
   SUPPORTED_YEARS,
 } from "@/lib/data";
@@ -35,7 +36,11 @@ function loadCountryYear({ country, year }: RouteParams) {
   const holidays = getHolidays(country, year);
   if (!holidays) return null;
 
-  return { countryMeta, holidays };
+  const weekendRule = {
+    weekendDays: countryMeta.weekend,
+    workingWeekends: getWorkingWeekends(country, year),
+  };
+  return { countryMeta, holidays, weekendRule };
 }
 
 export async function generateMetadata({
@@ -70,12 +75,8 @@ export default async function CountryYearHolidaysPage({
   const data = loadCountryYear({ country, year });
   if (!data) notFound();
 
-  const { countryMeta, holidays } = data;
-  const plans = computeBridgePlans(
-    holidays,
-    { weekendDays: countryMeta.weekend },
-    { topN: 3 },
-  );
+  const { countryMeta, holidays, weekendRule } = data;
+  const plans = computeBridgePlans(holidays, weekendRule, { topN: 3 });
   const bridgePath = `/bridge-days/${country}/${year}`;
   const otherYears = SUPPORTED_YEARS.filter((candidate) => candidate !== year);
 

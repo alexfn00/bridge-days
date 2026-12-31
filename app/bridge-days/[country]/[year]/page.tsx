@@ -7,6 +7,7 @@ import { computeBridgePlans } from "@/lib/bridge";
 import { getCountry } from "@/lib/countries";
 import {
   getHolidays,
+  getWorkingWeekends,
   SUPPORTED_COUNTRIES,
   SUPPORTED_YEARS,
 } from "@/lib/data";
@@ -34,7 +35,11 @@ function loadCountryYear({ country, year }: RouteParams) {
   const holidays = getHolidays(country, year);
   if (!holidays) return null;
 
-  return { countryMeta, holidays };
+  const weekendRule = {
+    weekendDays: countryMeta.weekend,
+    workingWeekends: getWorkingWeekends(country, year),
+  };
+  return { countryMeta, holidays, weekendRule };
 }
 
 function leaveLabel(count: number): string {
@@ -50,12 +55,8 @@ export async function generateMetadata({
   const data = loadCountryYear({ country, year });
   if (!data) return {};
 
-  const { countryMeta, holidays } = data;
-  const plans = computeBridgePlans(
-    holidays,
-    { weekendDays: countryMeta.weekend },
-    { topN: 5 },
-  );
+  const { countryMeta, holidays, weekendRule } = data;
+  const plans = computeBridgePlans(holidays, weekendRule, { topN: 5 });
   const best = plans[0];
 
   return {
@@ -83,12 +84,8 @@ export default async function CountryYearBridgeDaysPage({
   const data = loadCountryYear({ country, year });
   if (!data) notFound();
 
-  const { countryMeta, holidays } = data;
-  const plans = computeBridgePlans(
-    holidays,
-    { weekendDays: countryMeta.weekend },
-    { topN: 5 },
-  );
+  const { countryMeta, holidays, weekendRule } = data;
+  const plans = computeBridgePlans(holidays, weekendRule, { topN: 5 });
   const best = plans[0];
   const holidaysPath = `/holidays/${country}/${year}`;
 

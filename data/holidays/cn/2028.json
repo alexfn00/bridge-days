@@ -3,16 +3,16 @@
   "year": 2028,
   "holidays": [
     { "date": "2028-01-01", "name": "New Year's Day", "nameLocal": "元旦", "type": "public", "note": "2028 official arrangement not yet published; statutory dates shown, make-up schedule to be confirmed" },
-    { "date": "2028-01-25", "name": "Chinese New Year's Eve", "nameLocal": "除夕", "type": "public", "note": "2028 official arrangement not yet published; statutory dates shown, make-up schedule to be confirmed" },
-    { "date": "2028-01-26", "name": "Chinese New Year", "nameLocal": "春节", "type": "public" },
-    { "date": "2028-01-27", "name": "Spring Festival Day 2", "nameLocal": "正月初二", "type": "public" },
-    { "date": "2028-01-28", "name": "Spring Festival Day 3", "nameLocal": "正月初三", "type": "public" },
+    { "date": "2028-01-25", "name": "Chinese New Year's Eve", "nameLocal": "除夕", "group": "Chinese New Year", "type": "public", "note": "2028 official arrangement not yet published; statutory dates shown, make-up schedule to be confirmed" },
+    { "date": "2028-01-26", "name": "Chinese New Year", "nameLocal": "春节", "group": "Chinese New Year", "type": "public" },
+    { "date": "2028-01-27", "name": "Spring Festival Day 2", "nameLocal": "正月初二", "group": "Chinese New Year", "type": "public" },
+    { "date": "2028-01-28", "name": "Spring Festival Day 3", "nameLocal": "正月初三", "group": "Chinese New Year", "type": "public" },
     { "date": "2028-04-04", "name": "Qingming Festival", "nameLocal": "清明节", "type": "public", "note": "2028 official arrangement not yet published; statutory dates shown, make-up schedule to be confirmed" },
-    { "date": "2028-05-01", "name": "Labour Day", "nameLocal": "劳动节", "type": "public", "note": "2028 official arrangement not yet published; statutory dates shown, make-up schedule to be confirmed" },
-    { "date": "2028-05-02", "name": "Labour Day Holiday", "nameLocal": "劳动节假期", "type": "public" },
+    { "date": "2028-05-01", "name": "Labour Day", "nameLocal": "劳动节", "group": "Labour Day", "type": "public", "note": "2028 official arrangement not yet published; statutory dates shown, make-up schedule to be confirmed" },
+    { "date": "2028-05-02", "name": "Labour Day Holiday", "nameLocal": "劳动节假期", "group": "Labour Day", "type": "public" },
     { "date": "2028-05-28", "name": "Dragon Boat Festival", "nameLocal": "端午节", "type": "public", "note": "2028 official arrangement not yet published; statutory dates shown, make-up schedule to be confirmed" },
-    { "date": "2028-10-01", "name": "National Day", "nameLocal": "国庆节", "type": "public", "note": "2028 official arrangement not yet published; statutory dates shown, make-up schedule to be confirmed" },
-    { "date": "2028-10-02", "name": "National Day Holiday", "nameLocal": "国庆节假期", "type": "public" },
+    { "date": "2028-10-01", "name": "National Day", "nameLocal": "国庆节", "group": "National Day", "type": "public", "note": "2028 official arrangement not yet published; statutory dates shown, make-up schedule to be confirmed" },
+    { "date": "2028-10-02", "name": "National Day Holiday", "nameLocal": "国庆节假期", "group": "National Day", "type": "public" },
     { "date": "2028-10-03", "name": "Mid-Autumn Festival", "nameLocal": "中秋节", "type": "public", "note": "Falls within the National Day period; 2028 official arrangement not yet published" }
   ]
 }

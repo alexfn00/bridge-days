@@ -33,3 +33,19 @@ export function getHolidays(country: string, year: string): Holiday[] | null {
     return null
   }
 }
+
+/** 调休上班日（中国 workingWeekends）；文件或字段缺失时返回 [] */
+export function getWorkingWeekends(country: string, year: string): string[] {
+  try {
+    const raw = fs.readFileSync(
+      path.join(process.cwd(), 'data', 'holidays', country, `${year}.json`),
+      'utf-8',
+    )
+    const parsed = JSON.parse(raw) as { workingWeekends?: unknown } | null
+    const list = parsed?.workingWeekends
+    if (!Array.isArray(list)) return []
+    return list.filter((d): d is string => typeof d === 'string')
+  } catch {
+    return []
+  }
+}

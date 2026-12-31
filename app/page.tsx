@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { COUNTRIES } from "@/lib/countries";
-import { getHolidays, SUPPORTED_YEARS } from "@/lib/data";
+import type { CountryMeta } from "@/lib/countries";
+import {
+  getHolidays,
+  getWorkingWeekends,
+  SUPPORTED_YEARS,
+} from "@/lib/data";
 import { computeBridgePlans } from "@/lib/bridge";
 import type { BridgePlan } from "@/lib/bridge";
 import { formatShortDate } from "@/components/format";
@@ -13,11 +18,14 @@ export const metadata: Metadata = {
 };
 
 /** Best plan + holiday count for one country in one year (build-time). */
-function summarize(countryCode: string, weekend: number[], year: string) {
-  const holidays = getHolidays(countryCode, year) ?? [];
+function summarize(country: CountryMeta, year: string) {
+  const holidays = getHolidays(country.code, year) ?? [];
   const plans = computeBridgePlans(
     holidays,
-    { weekendDays: weekend },
+    {
+      weekendDays: country.weekend,
+      workingWeekends: getWorkingWeekends(country.code, year),
+    },
     { topN: 1 },
   );
   return { holidayCount: holidays.length, best: plans[0] ?? null };
@@ -27,7 +35,7 @@ function summarize(countryCode: string, weekend: number[], year: string) {
 function bestAcrossCountries(year: string): BridgePlan | null {
   let best: BridgePlan | null = null;
   for (const country of COUNTRIES) {
-    const { best: candidate } = summarize(country.code, country.weekend, year);
+    const { best: candidate } = summarize(country, year);
     if (candidate && (!best || candidate.efficiency > best.efficiency)) {
       best = candidate;
     }
@@ -102,7 +110,7 @@ export default async function Home() {
   const primaryYear = SUPPORTED_YEARS[0];
   const summaries = COUNTRIES.map((country) => ({
     country,
-    ...summarize(country.code, country.weekend, primaryYear),
+    ...summarize(country, primaryYear),
   }));
   const totalHolidays = COUNTRIES.reduce(
     (sum, country) =>

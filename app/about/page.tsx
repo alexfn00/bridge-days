@@ -91,11 +91,11 @@ export default async function AboutPage() {
           <p className="mt-3 leading-7 text-zinc-600">
             China&apos;s holiday system includes 调休 (tiáoxiū) — shifted
             working weekends that compensate for long holiday clusters.
-            These make-up workdays are not part of the generic efficiency
-            calculation; where they apply, the holiday data flags them
-            separately. Regional and observance holidays may not apply
-            nationwide — check the region labels on each holiday before you
-            plan around them.
+            These make-up workdays are treated as working days in our
+            calculations, so every plan&apos;s day count reflects what you
+            would actually get off. Regional and observance holidays may
+            not apply nationwide — check the region labels on each holiday
+            before you plan around them.
           </p>
         </section>
 

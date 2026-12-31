@@ -147,6 +147,9 @@ for (const full of files) {
     if (holiday.nameLocal !== undefined && typeof holiday.nameLocal !== 'string') {
       fail(path, `${label}: nameLocal 应为字符串`)
     }
+    if (holiday.group !== undefined && typeof holiday.group !== 'string') {
+      fail(path, `${label}: group 应为字符串`)
+    }
     if (holiday.note !== undefined && typeof holiday.note !== 'string') {
       fail(path, `${label}: note 应为字符串`)
     }
