@@ -1,0 +1,17 @@
+{
+  "country": "us",
+  "year": 2028,
+  "holidays": [
+    { "date": "2028-01-01", "name": "New Year's Day", "type": "public", "note": "Falls on a Saturday; observed on December 31, 2027" },
+    { "date": "2028-01-17", "name": "Martin Luther King Jr. Day", "type": "public" },
+    { "date": "2028-02-21", "name": "Washington's Birthday", "type": "public" },
+    { "date": "2028-05-29", "name": "Memorial Day", "type": "public" },
+    { "date": "2028-06-19", "name": "Juneteenth", "type": "public" },
+    { "date": "2028-07-04", "name": "Independence Day", "type": "public" },
+    { "date": "2028-09-04", "name": "Labor Day", "type": "public" },
+    { "date": "2028-10-09", "name": "Columbus Day", "type": "public" },
+    { "date": "2028-11-10", "name": "Veterans Day", "type": "public", "note": "Observed: November 11 falls on a Saturday" },
+    { "date": "2028-11-23", "name": "Thanksgiving Day", "type": "public" },
+    { "date": "2028-12-25", "name": "Christmas Day", "type": "public" }
+  ]
+}

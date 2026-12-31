@@ -1,0 +1,18 @@
+{
+  "country": "us",
+  "year": 2027,
+  "holidays": [
+    { "date": "2027-01-01", "name": "New Year's Day", "type": "public" },
+    { "date": "2027-01-18", "name": "Martin Luther King Jr. Day", "type": "public" },
+    { "date": "2027-02-15", "name": "Washington's Birthday", "type": "public" },
+    { "date": "2027-05-31", "name": "Memorial Day", "type": "public" },
+    { "date": "2027-06-18", "name": "Juneteenth", "type": "public", "note": "Observed: June 19 falls on a Saturday" },
+    { "date": "2027-07-05", "name": "Independence Day", "type": "public", "note": "Observed: July 4 falls on a Sunday" },
+    { "date": "2027-09-06", "name": "Labor Day", "type": "public" },
+    { "date": "2027-10-11", "name": "Columbus Day", "type": "public" },
+    { "date": "2027-11-11", "name": "Veterans Day", "type": "public" },
+    { "date": "2027-11-25", "name": "Thanksgiving Day", "type": "public" },
+    { "date": "2027-12-24", "name": "Christmas Day", "type": "public", "note": "Observed: December 25 falls on a Saturday" },
+    { "date": "2027-12-31", "name": "New Year's Day 2028", "type": "public", "note": "Observed: January 1, 2028 falls on a Saturday" }
+  ]
+}

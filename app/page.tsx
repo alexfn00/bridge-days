@@ -1,69 +1,76 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { COUNTRIES } from "@/lib/countries";
+import { SUPPORTED_YEARS } from "@/lib/data";
 
-export default function Home() {
+export const metadata: Metadata = {
+  description:
+    "Public holidays 2027–2028 for China, the US, the UK, Germany and Japan, plus bridge day plans that turn a few leave days into long consecutive breaks.",
+};
+
+export default async function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="space-y-12">
+      <section>
+        <h1 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
+          Turn a few days of annual leave into long consecutive breaks
+        </h1>
+        <p className="mt-4 text-lg leading-8 text-zinc-600">
+          A <strong>bridge day</strong> is a working day between a public
+          holiday and a weekend — take it off, and a single holiday stretches
+          into a long weekend. We compute the best leave plan for every public
+          holiday in {SUPPORTED_YEARS.join(" and ")}, ranked by how many
+          consecutive days off each leave day buys you.
+        </p>
+        <p className="mt-3 text-zinc-600">
+          Curious how the ranking works?{" "}
+          <Link
+            href="/about"
+            className="font-medium text-blue-700 hover:underline"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Read about our data sources and calculation method
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section aria-labelledby="countries-heading">
+        <h2
+          id="countries-heading"
+          className="text-xl font-semibold text-zinc-900"
+        >
+          Public holidays by country
+        </h2>
+        <p className="mt-1 text-sm text-zinc-500">
+          Five countries, two years — pick a calendar to see every holiday and
+          its best bridge days.
+        </p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {COUNTRIES.map((country) => (
+            <article
+              key={country.code}
+              className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm"
+            >
+              <h3 className="text-lg font-semibold text-zinc-900">
+                {country.name}
+              </h3>
+              <p className="text-sm text-zinc-500">{country.nameLocal}</p>
+              <ul className="mt-3 space-y-1 text-sm">
+                {SUPPORTED_YEARS.map((year) => (
+                  <li key={year}>
+                    <Link
+                      href={`/holidays/${country.code}/${year}`}
+                      className="font-medium text-blue-700 hover:underline"
+                    >
+                      Public holidays {country.name} {year}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
-      </main>
+      </section>
     </div>
   );
 }

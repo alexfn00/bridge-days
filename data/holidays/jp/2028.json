@@ -1,0 +1,22 @@
+{
+  "country": "jp",
+  "year": 2028,
+  "holidays": [
+    { "date": "2028-01-01", "name": "New Year's Day", "nameLocal": "元日", "type": "public", "note": "Falls on a Saturday; no substitute holiday for Saturday holidays in Japan" },
+    { "date": "2028-01-10", "name": "Coming of Age Day", "nameLocal": "成人の日", "type": "public" },
+    { "date": "2028-02-11", "name": "National Foundation Day", "nameLocal": "建国記念の日", "type": "public" },
+    { "date": "2028-02-23", "name": "Emperor's Birthday", "nameLocal": "天皇誕生日", "type": "public" },
+    { "date": "2028-03-20", "name": "Vernal Equinox Day", "nameLocal": "春分の日", "type": "public", "note": "Tentative: 2028 equinox dates await the official gazette (expected Feb 2027)" },
+    { "date": "2028-04-29", "name": "Showa Day", "nameLocal": "昭和の日", "type": "public", "note": "Falls on a Saturday" },
+    { "date": "2028-05-03", "name": "Constitution Day", "nameLocal": "憲法記念日", "type": "public" },
+    { "date": "2028-05-04", "name": "Greenery Day", "nameLocal": "みどりの日", "type": "public" },
+    { "date": "2028-05-05", "name": "Children's Day", "nameLocal": "こどもの日", "type": "public" },
+    { "date": "2028-07-17", "name": "Marine Day", "nameLocal": "海の日", "type": "public" },
+    { "date": "2028-08-11", "name": "Mountain Day", "nameLocal": "山の日", "type": "public" },
+    { "date": "2028-09-18", "name": "Respect for the Aged Day", "nameLocal": "敬老の日", "type": "public" },
+    { "date": "2028-09-22", "name": "Autumnal Equinox Day", "nameLocal": "秋分の日", "type": "public", "note": "Tentative: 2028 equinox dates await the official gazette (expected Feb 2027)" },
+    { "date": "2028-10-09", "name": "Sports Day", "nameLocal": "スポーツの日", "type": "public" },
+    { "date": "2028-11-03", "name": "Culture Day", "nameLocal": "文化の日", "type": "public" },
+    { "date": "2028-11-23", "name": "Labour Thanksgiving Day", "nameLocal": "勤労感謝の日", "type": "public" }
+  ]
+}
