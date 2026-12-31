@@ -6,6 +6,7 @@ import { SUPPORTED_YEARS } from "@/lib/data";
 export const metadata: Metadata = {
   description:
     "Public holidays 2027–2028 for China, the US, the UK, Germany and Japan, plus bridge day plans that turn a few leave days into long consecutive breaks.",
+  alternates: { canonical: "/" },
 };
 
 export default async function Home() {

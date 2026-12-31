@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "About — Data Sources & Methodology",
   description:
     "How Bridge Days sources public holiday data for 2027–2028, how bridge day plans are calculated, and our disclaimers and affiliate disclosure.",
+  alternates: { canonical: "/about" },
 };
 
 export default async function AboutPage() {

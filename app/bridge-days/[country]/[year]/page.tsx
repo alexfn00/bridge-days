@@ -69,6 +69,7 @@ export async function generateMetadata({
         `Dates, efficiency and tips.`
       : `Bridge day plans for ${countryMeta.name} ${year}: see which days of ` +
         `annual leave buy the longest consecutive breaks.`,
+    alternates: { canonical: `/bridge-days/${country}/${year}` },
   };
 }
 

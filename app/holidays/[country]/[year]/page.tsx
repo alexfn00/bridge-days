@@ -56,6 +56,7 @@ export async function generateMetadata({
     description:
       `All ${countryMeta.name} public holidays ${year} with exact dates and types, ` +
       `plus the best bridge days to turn them into long weekends.`,
+    alternates: { canonical: `/holidays/${country}/${year}` },
   };
 }
 
