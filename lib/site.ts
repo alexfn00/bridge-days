@@ -1,4 +1,4 @@
-/** 站点公开 URL：域名注册前使用 Cloudflare Pages 默认子域，注册后替换 */
-export const SITE_URL = 'https://bridge-days.pages.dev'
+/** 站点公开 URL：正式域名 bridgedays.today（canonical / sitemap / robots 共用） */
+export const SITE_URL = 'https://bridgedays.today'
 
 export const SITE_NAME = 'Bridge Days'
