@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HolidayList } from "@/components/HolidayList";
+import { YearSwitcher } from "@/components/YearSwitcher";
 import { formatShortDate } from "@/components/format";
 import { computeBridgePlans } from "@/lib/bridge";
 import { COUNTRIES, getCountry } from "@/lib/countries";
@@ -79,37 +80,38 @@ export default async function CountryYearHolidaysPage({
   const otherYears = SUPPORTED_YEARS.filter((candidate) => candidate !== year);
 
   return (
-    <div className="space-y-10">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
-          {`${countryMeta.name} Public Holidays ${year}`}
-        </h1>
+    <div className="space-y-12">
+      <header className="relative overflow-hidden rounded-3xl border border-amber-200/70 bg-linear-to-br from-amber-50 via-orange-50/60 to-white px-6 py-8 sm:px-10 sm:py-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-14 h-56 w-56 rounded-full bg-amber-200/50 blur-3xl"
+        />
+        <div className="relative">
+          <p className="flex items-center gap-2.5 text-sm font-medium text-zinc-500">
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/80 text-xl shadow-xs"
+            >
+              {countryMeta.flag}
+            </span>
+            Public holiday calendar
+          </p>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
+            {`${countryMeta.name} Public Holidays ${year}`}
+          </h1>
 
-        <nav aria-label="Other years" className="mt-4 flex flex-wrap gap-2">
-          {SUPPORTED_YEARS.map((candidate) =>
-            candidate === year ? (
-              <span
-                key={candidate}
-                aria-current="page"
-                className="rounded-full bg-zinc-900 px-3 py-1 text-sm font-medium text-white"
-              >
-                {candidate}
-              </span>
-            ) : (
-              <Link
-                key={candidate}
-                href={`/holidays/${country}/${candidate}`}
-                className="rounded-full border border-zinc-300 px-3 py-1 text-sm font-medium text-zinc-700 hover:border-zinc-500"
-              >
-                {candidate}
-              </Link>
-            ),
-          )}
-        </nav>
+          <div className="mt-4">
+            <YearSwitcher
+              basePath={`/holidays/${country}`}
+              years={SUPPORTED_YEARS}
+              currentYear={year}
+            />
+          </div>
 
-        <p className="mt-4 text-lg leading-8 text-zinc-600">
-          {`Every public holiday in ${countryMeta.name} in ${year} — ${holidays.length} in total, with weekdays, local names and holiday types. Holidays that fall next to a weekend can be stretched into much longer breaks with just a day or two of annual leave.`}
-        </p>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
+            {`Every public holiday in ${countryMeta.name} in ${year} — ${holidays.length} in total, with weekdays, local names and holiday types. Holidays that fall next to a weekend can be stretched into much longer breaks with just a day or two of annual leave.`}
+          </p>
+        </div>
       </header>
 
       <section aria-labelledby="holiday-list-heading">
@@ -133,24 +135,37 @@ export default async function CountryYearHolidaysPage({
         </h2>
         {plans.length > 0 ? (
           <>
-            <ul className="mt-3 space-y-2 text-zinc-700">
+            <ul className="mt-4 grid gap-3 sm:grid-cols-3">
               {plans.map((plan) => (
-                <li
-                  key={`${plan.startDate}-${plan.endDate}-${plan.leaveDays}`}
-                >
+                <li key={`${plan.startDate}-${plan.endDate}-${plan.leaveDays}`}>
                   <Link
                     href={bridgePath}
-                    className="font-medium text-blue-700 hover:underline"
+                    className="group flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
                   >
-                    {`Take ${plan.leaveDays} ${plan.leaveDays === 1 ? "day" : "days"} off, get ${plan.totalDaysOff} days off starting ${formatShortDate(plan.startDate)}`}
+                    <span className="flex items-baseline gap-1.5 font-semibold text-zinc-900">
+                      <span className="text-xl tabular-nums">{`${plan.leaveDays}d`}</span>
+                      <span
+                        aria-hidden="true"
+                        className="text-amber-500"
+                      >
+                        →
+                      </span>
+                      <span className="text-xl tabular-nums">{`${plan.totalDaysOff}d`}</span>
+                      <span className="ml-auto rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-700">
+                        {`${plan.efficiency.toFixed(1)}x`}
+                      </span>
+                    </span>
+                    <span className="mt-1.5 text-sm tabular-nums text-zinc-600">
+                      {`from ${formatShortDate(plan.startDate)}`}
+                    </span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-4">
+            <p className="mt-5">
               <Link
                 href={bridgePath}
-                className="inline-block rounded-full bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+                className="inline-block rounded-full bg-linear-to-r from-amber-500 to-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-amber-500/25 transition hover:from-amber-600 hover:to-orange-600"
               >
                 {`View full bridge day plans for ${countryMeta.name} ${year} →`}
               </Link>
@@ -162,12 +177,12 @@ export default async function CountryYearHolidaysPage({
           </p>
         )}
 
-        <ul className="mt-4 flex flex-wrap gap-2">
+        <ul className="mt-5 flex flex-wrap gap-2">
           {otherYears.map((candidate) => (
             <li key={candidate}>
               <Link
                 href={`/bridge-days/${country}/${candidate}`}
-                className="rounded-full border border-zinc-300 px-3 py-1 text-sm text-zinc-700 hover:border-zinc-500"
+                className="rounded-full border border-zinc-300 bg-white px-3 py-1 text-sm text-zinc-700 transition hover:border-amber-400 hover:text-amber-700"
               >
                 {`Bridge days ${countryMeta.name} ${candidate}`}
               </Link>
@@ -180,7 +195,7 @@ export default async function CountryYearHolidaysPage({
           leave.{" "}
           <Link
             href="/about"
-            className="font-medium text-blue-700 hover:underline"
+            className="font-medium text-zinc-900 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700"
           >
             See how we calculate them
           </Link>
@@ -201,8 +216,9 @@ export default async function CountryYearHolidaysPage({
               <li key={candidate.code}>
                 <Link
                   href={`/holidays/${candidate.code}/${year}`}
-                  className="rounded-full border border-zinc-300 px-3 py-1 text-sm text-zinc-700 hover:border-zinc-500"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3 py-1 text-sm text-zinc-700 transition hover:border-amber-400 hover:text-amber-700"
                 >
+                  <span aria-hidden="true">{candidate.flag}</span>
                   {candidate.name}
                 </Link>
               </li>

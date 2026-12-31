@@ -21,22 +21,22 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-white text-zinc-900">
-        <header className="border-b border-zinc-200">
+      <body className="flex min-h-full flex-col bg-zinc-50 text-zinc-900">
+        <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/80 backdrop-blur">
           <nav
             aria-label="Main"
-            className="mx-auto flex w-full max-w-4xl items-center justify-between px-4 py-4 sm:px-6"
+            className="mx-auto flex w-full max-w-4xl items-center justify-between px-4 py-3.5 sm:px-6"
           >
             <Link
               href="/"
-              className="flex items-center gap-2 text-lg font-semibold tracking-tight text-zinc-900"
+              className="flex items-center gap-2 text-lg font-semibold tracking-tight text-zinc-900 transition hover:text-amber-700"
             >
               <LogoMark size={28} />
               {SITE_NAME}
             </Link>
             <Link
               href="/about"
-              className="text-sm font-medium text-zinc-600 hover:text-zinc-900"
+              className="rounded-full border border-zinc-300 bg-white px-3.5 py-1.5 text-sm font-medium text-zinc-700 transition hover:border-amber-400 hover:text-amber-700"
             >
               About
             </Link>
@@ -47,8 +47,12 @@ export default function RootLayout({
           {children}
         </main>
 
-        <footer className="border-t border-zinc-200">
-          <div className="mx-auto w-full max-w-4xl space-y-1 px-4 py-6 text-xs leading-5 text-zinc-500 sm:px-6">
+        <footer className="border-t border-zinc-200 bg-zinc-900 text-zinc-400">
+          <div className="mx-auto w-full max-w-4xl space-y-2 px-4 py-8 text-xs leading-5 sm:px-6">
+            <p className="flex items-center gap-2 text-sm font-semibold text-white">
+              <LogoMark size={20} />
+              {SITE_NAME}
+            </p>
             <p>
               Holiday dates are compiled from openly licensed datasets and
               cross-checked against each country&apos;s official gazette.
@@ -57,7 +61,7 @@ export default function RootLayout({
               This site may earn commissions from partner travel links. See our{" "}
               <Link
                 href="/about"
-                className="underline hover:text-zinc-700"
+                className="text-amber-400 underline decoration-amber-400/40 underline-offset-2 hover:text-amber-300"
               >
                 affiliate disclosure
               </Link>{" "}

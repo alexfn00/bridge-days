@@ -42,7 +42,7 @@ export function AffiliateSlot({ startDate, endDate }: AffiliateSlotProps) {
         href={href}
         target="_blank"
         rel="sponsored noopener"
-        className="block rounded-lg bg-blue-700 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-blue-800"
+        className="block rounded-xl bg-linear-to-r from-amber-500 to-orange-500 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm shadow-amber-500/25 transition hover:from-amber-600 hover:to-orange-600"
       >
         Search flights &amp; hotels for {formatDateRange(startDate, endDate)} →
       </a>
@@ -50,9 +50,9 @@ export function AffiliateSlot({ startDate, endDate }: AffiliateSlotProps) {
   }
 
   return (
-    <p className="rounded-lg border border-dashed border-zinc-300 bg-zinc-50 px-4 py-3 text-sm text-zinc-500">
-      Flights &amp; hotels for {formatDateRange(startDate, endDate)} — partner
-      links coming soon.
+    <p className="rounded-xl border border-dashed border-amber-300/70 bg-amber-50/60 px-4 py-3 text-sm text-zinc-600">
+      ✈️ Flights &amp; hotels for {formatDateRange(startDate, endDate)} —
+      partner links coming soon.
     </p>
   );
 }
