@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { LogoMark } from "@/components/LogoMark";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,8 +29,9 @@ export default function RootLayout({
           >
             <Link
               href="/"
-              className="text-lg font-semibold tracking-tight text-zinc-900"
+              className="flex items-center gap-2 text-lg font-semibold tracking-tight text-zinc-900"
             >
+              <LogoMark size={28} />
               {SITE_NAME}
             </Link>
             <Link
