@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Script from "next/script";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { LogoMark } from "@/components/LogoMark";
 import "./globals.css";
@@ -22,6 +23,19 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col bg-zinc-50 text-zinc-900">
+        {/*
+         * Travelpayouts "Drive" script (affiliate link monetization).
+         * strategy="beforeInteractive" bakes it into the <head> of every
+         * statically exported page at build time. Account/site id: 629738.
+         * See https://emrldtp.com/NjI5NzM4.js?t=629738 — remove this Script
+         * if we ever drop Drive in favor of direct affiliate links only.
+         */}
+        <Script
+          id="travelpayouts-drive"
+          src="https://emrldtp.com/NjI5NzM4.js?t=629738"
+          data-cmp-ab="2"
+          strategy="beforeInteractive"
+        />
         <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/80 backdrop-blur">
           <nav
             aria-label="Main"
