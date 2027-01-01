@@ -3,6 +3,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { LogoMark } from "@/components/LogoMark";
+import { Analytics } from "@/components/Analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function RootLayout({
           data-cmp-ab="2"
           strategy="beforeInteractive"
         />
+        <Analytics />
         <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/80 backdrop-blur">
           <nav
             aria-label="Main"
