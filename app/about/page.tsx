@@ -131,10 +131,9 @@ export default async function AboutPage() {
           </h2>
           <p className="mt-3 leading-7 text-zinc-600">
             To keep Bridge Days free, we may earn commissions from partner
-            travel links (flights, hotels, tours). Where present, partner
-            links are marked as sponsored and never affect which plans we
-            recommend or how they are ranked. Affiliate placeholders are
-            currently inactive.
+            travel links (flights, hotels, activities). Partner links are
+            marked as sponsored and never affect which plans we recommend
+            or how they are ranked.
           </p>
         </section>
 
